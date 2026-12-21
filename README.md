@@ -14,7 +14,7 @@ These are minimal, to-the-point instructions for experienced ROS2/Nav2 users. Be
     sudo apt-get install ros-jazzy-vector-pursuit-controller
     ```
 
-2. Edit the `controller_server` parameters of the Nav2 stack to include the vector pursuit plugin along with its [default configuration](#default-parameters). Nav2's controller server supports multiple controller plugins at the same time and instructions for setting it up can be found in the [official docs](https://docs.nav2.org/configuration/packages/configuring-controller-server.html).
+2. Edit the `controller_server` parameters of the Nav2 stack to include the vector pursuit plugin along with its parameters (see the [example configuration](#example-configuration)). Nav2's controller server supports multiple controller plugins at the same time and instructions for setting it up can be found in the [official docs](https://docs.nav2.org/configuration/packages/configuring-controller-server.html).
 
 3. Build the workspace and source it, then run the nav2 stack/controller server.
 
@@ -67,7 +67,9 @@ These parameters are used to tune and control the behaviour of
 || `max_angular_accel`                | Maximum angular acceleration.                                    |
 | Optional Reversing | `allow_reversing`                | Will move in reverse if the lookahead point is behind the robot. |
 
-## Default Parameters
+## Example Configuration
+> **Note:** These are example values, not the built-in defaults. Any parameter you leave out uses the default declared in `src/vector_pursuit_controller.cpp`, which may differ.
+
 ```yaml
 controller_server:
   ros__parameters:
@@ -108,7 +110,6 @@ controller_server:
       use_velocity_scaled_lookahead_dist: false
       min_linear_velocity: 0.0
       min_approach_linear_velocity: 0.05
-      approach_velocity_scaling_dist: 0.5
       max_allowed_time_to_collision_up_to_target: 1.0
       use_collision_detection: true
       use_cost_regulated_linear_velocity_scaling: true
